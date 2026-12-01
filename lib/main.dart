@@ -6,5 +6,5 @@ import 'package:projeto_pmo/procura.dart';
 
 
 void main() {
-  runApp(MaterialApp(home: MapSample(),));
+  runApp(MaterialApp(home: HomePage(),));
 }

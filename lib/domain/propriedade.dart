@@ -9,6 +9,7 @@ class Propriedade {
   late String raca;
   late String vacinado;
   late String castrado;
+  late String endereco;
 
   Propriedade({
     required this.urlImage,
@@ -20,6 +21,7 @@ class Propriedade {
     required this.raca,
     required this.vacinado,
     required this.castrado,
+    required this.endereco,
   });
   Propriedade.fromJson(Map<String, dynamic> json) {
     urlImage = json['urlImage'];
@@ -31,5 +33,6 @@ class Propriedade {
     raca = json['raca'];
     vacinado = json['vacinado'];
     castrado = json['castrado'];
+    endereco = json['endereco'];
   }
 }
