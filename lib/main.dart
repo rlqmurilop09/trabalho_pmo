@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:projeto_pmo/historias.dart';
+import 'package:provider/provider.dart';
 import 'package:projeto_pmo/homepage.dart';
-import 'package:projeto_pmo/pages/map_page.dart';
-import 'package:projeto_pmo/perfil.dart';
+import 'package:projeto_pmo/provider/favorito_provider.dart';
 
 void main() {
-  runApp(MaterialApp(home: MapPage()));
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => FavoriteProvider(),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: HomePage(),
+      ),
+    ),
+  );
 }
-
-
-

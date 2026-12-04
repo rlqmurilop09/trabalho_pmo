@@ -38,13 +38,18 @@ dependencies:
   http: ^1.2.2
   dio: ^5.7.0
   google_maps_flutter:
-  latlong2: ^0.10.1
-
-dev_dependencies:
+  geocoding:
+  geolocator:
+  provider:
+  latlong2:
   sqflite:
   path:
+
+dev_dependencies:
   flutter_test:
     sdk: flutter
+
+    flutter_lints:
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is

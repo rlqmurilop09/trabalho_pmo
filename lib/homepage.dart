@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:projeto_pmo/homepage.dart';
 import 'package:projeto_pmo/historias.dart';
-import 'package:projeto_pmo/map_page.dart';
 import 'package:projeto_pmo/pages/map_page.dart';
 import 'package:projeto_pmo/perfil.dart';
 
@@ -16,9 +15,9 @@ class _HomePageState extends State<HomePage> {
   int selectedIndex = 0;
 
   List<Widget> pages = [
-    HomePage(),
     Historias(),
     MapPage(),
+    Center(child: Text('inicio', style: TextStyle(fontSize: 320))),
     Perfil(),
   ];
 
@@ -39,26 +38,11 @@ class _HomePageState extends State<HomePage> {
           });
         },
         items: [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Início',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.book),
-            label: 'Histórias',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.search),
-            label: 'Encontrar',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.monetization_on),
-            label: 'Doações',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.account_circle_outlined),
-            label: 'Perfil',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Início',),
+          BottomNavigationBarItem(icon: Icon(Icons.book), label: 'Histórias',),
+          BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Encontrar',),
+          BottomNavigationBarItem(icon: Icon(Icons.monetization_on), label: 'Doações',),
+          BottomNavigationBarItem(icon: Icon(Icons.account_circle_outlined), label: 'Perfil',),
         ],
       ),
     );

@@ -1,32 +1,45 @@
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:projeto_pmo/domain/historia_animal.dart';
+import 'package:projeto_pmo/provider/favorito_provider.dart';
+import 'package:projeto_pmo/widget/container_historia.dart';
+import 'package:provider/provider.dart';
 
 class Perfil extends StatelessWidget {
   const Perfil({super.key});
 
   @override
   Widget build(BuildContext context) {
+    List<HistoriaAnimal> favoritos =
+        context.watch<FavoriteProvider>().favoritos;
+
     return Scaffold(
       appBar: AppBar(
         title: Text(
           'Página de Perfil',
-          style: GoogleFonts.inter(fontWeight: FontWeight.bold),
+          style: GoogleFonts.inter(
+            fontWeight: FontWeight.bold,
+          ),
         ),
         centerTitle: true,
       ),
 
       body: ListView(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         children: [
-
           Row(
             children: [
               CircleAvatar(
                 radius: 30,
                 backgroundColor: Colors.grey[300],
-                child: Icon(Icons.person, size: 30),
+                child: const Icon(
+                  Icons.person,
+                  size: 30,
+                ),
               ),
-              SizedBox(width: 10),
+
+              const SizedBox(width: 10),
 
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,16 +51,17 @@ class Perfil extends StatelessWidget {
                       fontSize: 16,
                     ),
                   ),
-                  Text(
+
+                  const Text(
                     'fulano@email.com',
                     style: TextStyle(color: Colors.grey),
-                  )
+                  ),
                 ],
-              )
+              ),
             ],
           ),
 
-          SizedBox(height: 20),
+          const SizedBox(height: 20),
 
           Text(
             'Meu histórico',
@@ -57,32 +71,47 @@ class Perfil extends StatelessWidget {
             ),
           ),
 
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
 
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               buildHistoricoItem(Icons.pets, "ONG'S"),
-              buildHistoricoItem(Icons.attach_money, "Doações"),
+              buildHistoricoItem(Icons.attach_money, 'Doações'),
             ],
           ),
 
-          SizedBox(height: 20),
+          const SizedBox(height: 20),
 
-          Divider(),
+          Text(
+            'Meus favoritos',
+            style: GoogleFonts.inter(
+              fontWeight: FontWeight.bold,
+              fontSize: 18,
+            ),
+          ),
 
-          buildOpcao(Icons.settings, "Configurações"),
-          buildOpcao(Icons.help, "Contato com desenvolvedores"),
-          buildOpcao(Icons.logout, "Sair do app"),
-        ],
-      ),
+          const SizedBox(height: 10),
 
-      bottomNavigationBar: BottomNavigationBar(
-        items: [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Inicio"),
-          BottomNavigationBarItem(icon: Icon(Icons.favorite), label: "Favoritos"),
-          BottomNavigationBarItem(icon: Icon(Icons.attach_money), label: "Doações"),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Perfil"),
+          if (favoritos.isEmpty)
+            const Text(
+              'Nenhum animal favoritado ainda.',
+              style: TextStyle(color: Colors.grey),
+            )
+          else
+            ...favoritos.map(
+                  (historia) => ContainerHistoria(
+                historia: historia,
+              ),
+            ),
+
+          const SizedBox(height: 20),
+
+          const Divider(),
+
+          buildOpcao(Icons.settings, 'Configurações'),
+          buildOpcao(Icons.help, 'Contato com desenvolvedores'),
+          buildOpcao(Icons.logout, 'Sair do app'),
         ],
       ),
     );
@@ -98,9 +127,15 @@ class Perfil extends StatelessWidget {
             color: Colors.grey[300],
             borderRadius: BorderRadius.circular(10),
           ),
-          child: Icon(icon, size: 40, color: Colors.blue),
+          child: Icon(
+            icon,
+            size: 40,
+            color: Colors.blue,
+          ),
         ),
-        SizedBox(height: 5),
+
+        const SizedBox(height: 5),
+
         Text(texto),
       ],
     );
