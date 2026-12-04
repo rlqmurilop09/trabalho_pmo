@@ -5,10 +5,14 @@ import "package:google_fonts/google_fonts.dart";
 import "package:google_maps_flutter/google_maps_flutter.dart";
 import "package:projeto_pmo/domain/propriedade.dart";
 import "package:projeto_pmo/pages/map_sample.dart";
+import 'package:provider/provider.dart';
+import 'package:projeto_pmo/provider/favorite_provider.dart';
+
 
 class ContainerAdocao extends StatefulWidget {
   Propriedade propriedade;
   String imagemApi;
+
 
   ContainerAdocao({
     super.key,
@@ -16,9 +20,11 @@ class ContainerAdocao extends StatefulWidget {
     required this.imagemApi,
   });
 
+
   @override
   State<ContainerAdocao> createState() => _ContainerAdocaoState();
 }
+
 
 class _ContainerAdocaoState extends State<ContainerAdocao> {
   @override
@@ -26,27 +32,37 @@ class _ContainerAdocaoState extends State<ContainerAdocao> {
     return InkWell(
       onTap: () async {
 
+
         //TODO: OBTER A LOCALIZACAO DO ENDERECO
+
 
         // Obter a Latitude e a Longitude a partir de um Endereco
         final Geocoding geocoding = Geocoding();
         List<Location> locations = await geocoding.locationFromAddress(widget.propriedade.endereco);
 
+
         // Obter a Latitute e a Longitude da primeira localizacao
         var latitude = locations[0].latitude;
         var longitude = locations[0].longitude;
 
+
         LatLng location = LatLng(latitude, longitude);
 
 
+
+
         //TODO: OBTER A LOCALIZACAO ATUAL DO USUARIO
+
 
         // Obter localizacao atual do usuario
         Position myLocationPosition = await getCurrentPosition();
         LatLng myLocation = LatLng(myLocationPosition.latitude, myLocationPosition.longitude);
 
 
+
+
         //TODO: CALCULAR A DISTANCIA ENTRE OS ENDERECOS
+
 
         // Calcular a distancia entre dois pontos
         double distance = Geolocator.distanceBetween(
@@ -56,8 +72,10 @@ class _ContainerAdocaoState extends State<ContainerAdocao> {
           location.longitude,
         );
 
+
         // Converter p/ km
         double distanceInKm = distance / 1000;
+
 
         Set<Marker> markers = {
           Marker(
@@ -76,6 +94,8 @@ class _ContainerAdocaoState extends State<ContainerAdocao> {
         };
 
 
+
+
         Navigator.push(
           context,
           MaterialPageRoute(
@@ -90,21 +110,25 @@ class _ContainerAdocaoState extends State<ContainerAdocao> {
         padding: EdgeInsets.all(16),
         margin: EdgeInsets.all(16),
 
+
         decoration: BoxDecoration(
-          color: Color(0xFF8FB9E3),
+          color: Color(0xFFF5F5F5),
           borderRadius: BorderRadius.circular(16),
+
 
           boxShadow: [
             BoxShadow(
-              color: Color(0xFFC9D4E5),
+              color: Color(0xFF0FFFF),
               blurRadius: 8,
               offset: Offset(4, 8),
             ),
           ],
         ),
 
+
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+
 
           children: [
             // IMAGEM DO BANCO DE DADOS
@@ -118,7 +142,9 @@ class _ContainerAdocaoState extends State<ContainerAdocao> {
               ),
             ),
 
+
             const SizedBox(height: 4),
+
 
             // NOME E ONG
             Row(
@@ -132,16 +158,38 @@ class _ContainerAdocaoState extends State<ContainerAdocao> {
                   ),
                 ),
 
+
                 Row(
                   children: [
                     Text('ONG: Patinha feliz '),
-                    Icon(Icons.pets, size: 20),
+                    Consumer<FavoriteProvider>(
+                      builder: (context, favoriteProvider, child) {
+                        bool favorito = favoriteProvider.isFavorite(widget.propriedade);
+
+                        return IconButton(
+                          onPressed: () {
+                            if (!favorito) {
+                              favoriteProvider.addFavorite(widget.propriedade);
+                            } else {
+                              favoriteProvider.removeFavorite(widget.propriedade);
+                            }
+                          },
+                          icon: Icon(
+                            Icons.favorite,
+                            size: 25,
+                            color: favorito ? Colors.red : Colors.blue,
+                          ),
+                        );
+                      },
+                    ),
                   ],
                 ),
               ],
             ),
 
+
             SizedBox(height: 2),
+
 
             // INFORMAÇÕES DO ANIMAL
             Text(widget.propriedade.genero),
@@ -150,7 +198,9 @@ class _ContainerAdocaoState extends State<ContainerAdocao> {
             Text(widget.propriedade.porte),
             Text(widget.propriedade.raca),
 
+
             SizedBox(height: 8),
+
 
             // VACINADO E CASTRADO
             pin(
@@ -158,7 +208,9 @@ class _ContainerAdocaoState extends State<ContainerAdocao> {
               castrado: widget.propriedade.castrado,
             ),
 
+
             SizedBox(height: 16),
+
 
             const Padding(
               padding: EdgeInsets.only(top: 8, bottom: 8),
@@ -167,6 +219,7 @@ class _ContainerAdocaoState extends State<ContainerAdocao> {
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
             ),
+
 
             // IMAGEM DA API
             ClipRRect(
@@ -183,6 +236,7 @@ class _ContainerAdocaoState extends State<ContainerAdocao> {
       ),
     );
   }
+
 
   pin({required String vacina, required String castrado}) {
     return Row(
@@ -210,15 +264,19 @@ class _ContainerAdocaoState extends State<ContainerAdocao> {
   }
 
 
+
+
   Future<Position> getCurrentPosition() async {
     bool serviceEnabled;
     LocationPermission permission;
+
 
     // Verificar se o GPS está ativo
     serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
       return Future.error('Location services are disabled.');
     }
+
 
     // Verficar se permissao de acessar os dados de Localizacao
     permission = await Geolocator.checkPermission();
@@ -230,14 +288,17 @@ class _ContainerAdocaoState extends State<ContainerAdocao> {
       }
     }
 
+
     if (permission == LocationPermission.deniedForever) {
       return Future.error(
         'Location permissions are permanently denied, we cannot request permissions.',
       );
     }
 
+
     // Retornar a posicao atual do usuario
     return await Geolocator.getCurrentPosition();
   }
+
 
 }

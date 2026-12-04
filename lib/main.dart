@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:projeto_pmo/homepage.dart';
-import 'package:projeto_pmo/pages/adocao.dart';
-import 'package:projeto_pmo/pages/map_sample.dart';
-import 'package:projeto_pmo/procura.dart';
-
+import 'package:projeto_pmo/provider/favorite_provider.dart';
+import 'package:provider/provider.dart';
 
 void main() {
-  runApp(MaterialApp(home: HomePage(),));
+  runApp(
+    // MultiProvider deixa os providers disponíveis para o app todo
+    MultiProvider(
+      providers: [ChangeNotifierProvider(create: (_) => FavoriteProvider())],
+      child: MaterialApp(home: HomePage()),
+    ),
+  );
 }

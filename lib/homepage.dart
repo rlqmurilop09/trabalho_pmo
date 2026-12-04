@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:projeto_pmo/pages/adocao.dart';
 import 'package:projeto_pmo/procura.dart';
+import 'package:projeto_pmo/pages/favoritos.dart';
+
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
+
+
 
 
   @override
@@ -11,8 +15,12 @@ class HomePage extends StatefulWidget {
 }
 
 
+
+
 class _HomePageState extends State<HomePage> {
   int selectedIndex = 0;
+
+
 
 
   List pages = [
@@ -20,7 +28,11 @@ class _HomePageState extends State<HomePage> {
     Procura(),
 
 
+
+
   ];
+
+
 
 
   @override
@@ -41,6 +53,8 @@ class _HomePageState extends State<HomePage> {
           },
 
 
+
+
           items: [
             BottomNavigationBarItem(icon: Icon(Icons.home) , label: 'Início'),
             BottomNavigationBarItem(icon: Icon(Icons.book), label: 'Histórias'),
@@ -52,3 +66,4 @@ class _HomePageState extends State<HomePage> {
     );
   }
 }
+
